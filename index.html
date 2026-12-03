@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iOS App Design & Development EST Preparation Portal (Units 1–3 | 60 Marks)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#0071e3',
+              600: '#0071e3',
+              700: '#005bb5',
+              800: '#1e40af',
+              900: '#0f172a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#f5f7fb] min-h-screen text-slate-800 antialiased flex flex-col">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-slate-900 text-slate-300 px-4 py-2 text-xs font-medium border-b border-slate-800 no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+        <span>Chandigarh University • Course Code: <strong class="text-white">CONT_24ITH-350</strong> (Application Design &amp; Development for iOS)</span>
+      </div>
+      <div class="flex items-center gap-3 text-[11px]">
+        <span>Exam: <strong class="text-white">60-Mark EST</strong></span>
+        <span class="hidden sm:inline text-slate-600">•</span>
+        <span class="hidden sm:inline">Syllabus: <strong class="text-white">Units 1, 2 &amp; 3</strong> (Theory + Swift + Q&amp;A)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-40 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo / Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-600 text-white flex items-center justify-center font-extrabold text-base shadow-md shadow-blue-500/20 tracking-tight">
+            iOS
+          </div>
+          <div>
+            <h1 class="font-extrabold text-slate-900 text-base sm:text-lg leading-tight">iOS EST Master Portal</h1>
+            <p class="text-[11px] text-slate-500 font-medium">60-Mark Theory Notes, Swift Code Lab, Q&amp;A Bank &amp; Mock Simulator</p>
+          </div>
+        </div>
+
+        <!-- Quick Action Buttons -->
+        <div class="flex items-center gap-2">
+          <div id="global-progress-pill" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span id="global-progress-text">0 / 16 Mock Qs</span>
+          </div>
+          <button onclick="switchTab('programs')" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 transition">
+            <span>Swift Code (11)</span>
+          </button>
+          <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition shadow-sm">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            <span class="hidden sm:inline">Print / PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Navigation Tabs -->
+      <nav class="flex flex-wrap lg:flex-nowrap overflow-x-auto gap-1 border-t border-slate-100 scrollbar-none py-1.5">
+        <button data-tab-target="blueprint" class="nav-tab active px-2.5 py-2 text-xs font-semibold rounded-lg flex items-center gap-1.5 whitespace-nowrap">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          Blueprint &amp; Revision
+        </button>
+        <button data-tab-target="guided" class="nav-tab px-2.5 py-2 text-xs font-semibold rounded-lg flex items-center gap-1.5 whitespace-nowrap text-emerald-700">
+          <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          Guided Study
+        </button>
+        <button data-tab-target="notes" class="nav-tab px-2.5 py-2 text-xs font-semibold rounded-lg flex items-center gap-1.5 whitespace-nowrap">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          Notes (U1–U3)
+        </button>
+        <button data-tab-target="programs" class="nav-tab px-2.5 py-2 text-xs font-semibold rounded-lg flex items-center gap-1.5 whitespace-nowrap text-indigo-700">
+          <svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+          Swift Lab (11)
+        </button>
+        <button data-tab-target="questions" class="nav-tab px-2.5 py-2 text-xs font-semibold rounded-lg flex items-center gap-1.5 whitespace-nowrap">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Q&amp;A Bank
+        </button>
+        <button data-tab-target="mocks" class="nav-tab px-2.5 py-2 text-xs font-semibold rounded-lg flex items-center gap-1.5 whitespace-nowrap">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          60M Mock Papers
+        </button>
+        <button data-tab-target="simulator" class="nav-tab px-2.5 py-2 text-xs font-semibold rounded-lg flex items-center gap-1.5 whitespace-nowrap text-sky-700">
+          <svg class="w-3.5 h-3.5 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          Simulator &amp; Auto Layout
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- TAB 1: BLUEPRINT & REVISION -->
+    <section data-tab-pane="blueprint">
+      <div id="blueprint-content"></div>
+    </section>
+
+    <!-- TAB 2: GUIDED TOPIC-BY-TOPIC STUDY MODE -->
+    <section data-tab-pane="guided" class="hidden">
+      <div id="guided-content"></div>
+    </section>
+
+    <!-- TAB 3: COMPLETE NOTES -->
+    <section data-tab-pane="notes" class="hidden">
+      <div class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Complete Unit-Wise Syllabus Notes (Units 1–3)</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Aligned with Chandigarh University CONT_24ITH-350 lectures, diagrams, tables, and Swift implementations.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="filterNotesUnit('all')" class="notes-unit-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition" data-unit="all">All Units</button>
+          <button onclick="filterNotesUnit('1')" class="notes-unit-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition" data-unit="1">Unit 1</button>
+          <button onclick="filterNotesUnit('2')" class="notes-unit-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition" data-unit="2">Unit 2</button>
+          <button onclick="filterNotesUnit('3')" class="notes-unit-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition" data-unit="3">Unit 3</button>
+          <span class="hidden sm:inline text-slate-300">|</span>
+          <button onclick="expandAllNotes()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Expand All</button>
+          <button onclick="collapseAllNotes()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Collapse All</button>
+        </div>
+      </div>
+      <div id="notes-content"></div>
+    </section>
+
+    <!-- TAB 4: SWIFT PROGRAMS LAB -->
+    <section data-tab-pane="programs" class="hidden">
+      <div id="programs-content"></div>
+    </section>
+
+    <!-- TAB 5: QUESTION & ANSWER BANK -->
+    <section data-tab-pane="questions" class="hidden">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 mb-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+          <div class="relative flex-grow">
+            <input type="text" id="question-search-input" placeholder="Search questions, keywords (e.g. IBOutlet, Safe Area, UIViewController, UITableView, Auto Layout)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-slate-50/50">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="expandAllAnswers()" class="px-3 py-2 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Expand All</button>
+            <button onclick="collapseAllAnswers()" class="px-3 py-2 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Collapse All</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-slate-100 text-xs">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-slate-500 font-bold uppercase tracking-wider text-[11px]">Marks:</span>
+            <button data-val="all" class="filter-type-btn px-3 py-1.5 rounded-lg font-semibold bg-blue-600 text-white shadow-sm transition">All Marks</button>
+            <button data-val="2m" class="filter-type-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">2 Marks (Short)</button>
+            <button data-val="5m" class="filter-type-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">5 Marks (Medium)</button>
+            <button data-val="10m" class="filter-type-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">10 Marks (Long)</button>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-slate-500 font-bold uppercase tracking-wider text-[11px]">Unit:</span>
+            <button data-val="all" class="filter-unit-btn px-3 py-1.5 rounded-lg font-semibold bg-indigo-600 text-white shadow-sm transition">All Units</button>
+            <button data-val="1" class="filter-unit-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Unit 1</button>
+            <button data-val="2" class="filter-unit-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Unit 2</button>
+            <button data-val="3" class="filter-unit-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Unit 3</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between mb-4 px-1">
+        <span id="questions-count" class="text-xs font-bold text-slate-500 uppercase tracking-wider">Loading questions...</span>
+      </div>
+
+      <div id="questions-list"></div>
+    </section>
+
+    <!-- TAB 6: 60-MARK MOCK PAPERS SIMULATOR -->
+    <section data-tab-pane="mocks" class="hidden">
+      <div class="exam-timer-bar bg-slate-900 text-white rounded-2xl p-4 sm:p-5 mb-6 shadow-md flex flex-wrap items-center justify-between gap-4 sticky top-[74px] z-30">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-blue-600/30 border border-blue-400 flex items-center justify-center text-blue-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <span class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold block">EST Real-Time Exam Timer</span>
+            <div id="exam-timer-display" class="font-mono text-2xl font-black text-amber-400 tracking-wider">03:00:00</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-timer-toggle" onclick="toggleMockTimer()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow transition">
+            Start 3-Hour Exam
+          </button>
+          <button onclick="resetMockTimer()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-slate-700 transition">
+            Reset Timer
+          </button>
+          <button onclick="resetCurrentMockProgress()" class="px-3 py-2 rounded-xl bg-rose-950/60 hover:bg-rose-900 text-rose-200 text-xs font-semibold border border-rose-700/60 transition">
+            Reset Progress
+          </button>
+        </div>
+      </div>
+
+      <div id="mock-paper-container"></div>
+    </section>
+
+    <!-- TAB 7: INTERACTIVE iOS SIMULATOR & AUTO LAYOUT LAB -->
+    <section data-tab-pane="simulator" class="hidden">
+      <div id="simulator-content"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 no-print">
+    <div class="max-w-7xl mx-auto px-4">
+      <p class="font-semibold text-slate-700">Application Design &amp; Development for iOS — EST Preparation Portal (CONT_24ITH-350)</p>
+      <p class="mt-1">Units 1, 2 &amp; 3 • Theory, Architecture Diagrams, Swift UIKit Programs, 2M/5M/10M Q&amp;A &amp; 60-Mark Practice Mock Papers</p>
+      <p class="mt-2 text-[11px] text-slate-400">Built for Chandigarh University EST Exam Preparation • Offline-Ready Static Portal</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data-notes.js"></script>
+  <script src="js/data-programs.js"></script>
+  <script src="js/data-questions.js"></script>
+  <script src="js/data-mocks.js"></script>
+  <script src="js/data-guided.js"></script>
+  <script src="js/simulator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
